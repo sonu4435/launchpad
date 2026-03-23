@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ─────────────────────────────────── */
+:root {
+  --font-syne: 'Syne', system-ui, sans-serif;
+  --font-dm-sans: 'DM Sans', system-ui, sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', monospace;
+
+  /* Brand teal */
+  --brand: 20 184 166;
+  --brand-glow: rgba(20, 184, 166, 0.15);
+  --brand-glow-strong: rgba(20, 184, 166, 0.35);
+
+  /* Surfaces */
+  --surface-0: 9 9 11;
+  --surface-1: 15 15 18;
+  --surface-2: 24 24 27;
+  --surface-3: 39 39 42;
+
+  /* Grid */
+  --grid-color: rgba(255, 255, 255, 0.03);
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: rgb(var(--surface-0));
+    color: rgb(228 228 231);
+    font-family: var(--font-dm-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(var(--brand), 0.3);
+    color: white;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: rgb(var(--surface-1)); }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--surface-3));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(var(--brand), 0.6);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-syne);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre {
+    font-family: var(--font-jetbrains-mono);
+  }
+}
+
+/* ── Components ────────────────────────────────────────────── */
+@layer components {
+  /* Glow border card */
+  .card-glow {
+    background: rgb(var(--surface-2));
+    border: 1px solid rgb(var(--surface-3));
+    border-radius: 12px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .card-glow:hover {
+    border-color: rgba(var(--brand), 0.4);
+    box-shadow: 0 0 30px var(--brand-glow);
+  }
+
+  /* Terminal / code block */
+  .terminal {
+    background: rgb(var(--surface-1));
+    border: 1px solid rgb(var(--surface-3));
+    border-radius: 10px;
+    font-family: var(--font-jetbrains-mono);
+    font-size: 0.85rem;
+  }
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgb(var(--surface-3));
+  }
+  .terminal-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+
+  /* Brand gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, rgb(var(--brand)) 0%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Subtle grid background */
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Radial gradient overlay */
+  .bg-radial-brand {
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, var(--brand-glow) 0%, transparent 70%);
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--surface-2)) 25%,
+      rgb(var(--surface-3)) 50%,
+      rgb(var(--surface-2)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+  }
+
+  /* Pill badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .badge-brand {
+    background: rgba(var(--brand), 0.1);
+    color: rgb(var(--brand));
+    border: 1px solid rgba(var(--brand), 0.2);
+  }
+
+  /* Noise texture overlay */
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* Docs sidebar link */
+  .docs-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    color: rgb(161 161 170);
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .docs-link:hover {
+    background: rgb(var(--surface-2));
+    color: white;
+  }
+  .docs-link.active {
+    background: rgba(var(--brand), 0.1);
+    color: rgb(var(--brand));
+    font-weight: 500;
+  }
+
+  /* Status indicator */
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block;
+  }
+  .status-running { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+  .status-failed  { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+  .status-building { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; animation: glow 1s ease-in-out infinite alternate; }
+  .status-queued  { background: rgb(var(--surface-4)); }
+}
+
+/* ── Utilities ─────────────────────────────────────────────── */
+@layer utilities {
+  .font-display { font-family: var(--font-syne); }
+  .font-mono { font-family: var(--font-jetbrains-mono); }
+
+  /* Clip paths for decorative shapes */
+  .clip-diagonal {
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+  }
+
+  /* Blur vignette for section transitions */
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+  .mask-fade-top {
+    mask-image: linear-gradient(to top, black 60%, transparent 100%);
+  }
+
+  /* Number counter style */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
